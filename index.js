@@ -1,4 +1,6 @@
 require("dotenv").config();
+const express = require("express");
+const app = express();
 
 const fs = require("fs");
 const {
@@ -265,4 +267,11 @@ client.once("clientReady", async () => {
   setInterval(checkProducts, 30000);
 });
 
+app.get("/", (req, res) => {
+  res.send("Bot läuft!");
+});
+
+app.listen(process.env.PORT || 3000, () => {
+  console.log("Webserver aktiv");
+});
 client.login(DISCORD_TOKEN);
